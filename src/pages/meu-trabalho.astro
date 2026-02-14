@@ -1,0 +1,52 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+
+const workData = await getEntry('work', 'work');
+const images = workData?.data.images || [];
+
+const pageTitle = 'Meu Trabalho - Thania Brito';
+const pageDescription = 'Veja meu trabalho como celebrante de casamentos em Fernando de Noronha. Cerimônias únicas e inesquecíveis.';
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <Header slot="header" />
+
+  <main class="w-full pt-2">
+    <div class="w-full py-6 relative z-50" style="background-color: #ECE7E4;">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 text-neutral-700 hover:text-neutral-900 transition-colors duration-300 group"
+          aria-label="Voltar para página inicial"
+        >
+          <svg
+            class="w-5 h-5 transform group-hover:-translate-x-1 transition-transform duration-300"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            />
+          </svg>
+          <span class="text-sm font-medium">Voltar para início</span>
+        </a>
+      </div>
+    </div>
+
+    {images.map((image) => (
+      <img
+        src={image.url}
+        alt={image.alt}
+        class="w-full h-auto block"
+        loading="lazy"
+      />
+    ))}
+  </main>
+</BaseLayout>

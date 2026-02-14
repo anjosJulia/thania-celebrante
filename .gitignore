@@ -1,10 +1,12 @@
 # build output
 dist/
+
 # generated types
 .astro/
 
 # dependencies
 node_modules/
+.nvmrc
 
 # logs
 npm-debug.log*

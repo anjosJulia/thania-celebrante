@@ -1,0 +1,8 @@
+title: Thania Brito
+subtitle: Celebrante de Casamentos em Fernando de Noronha
+background: /uploads/sem-título.mp4
+actions:
+  - label: Meu trabalho
+    href: /meu-trabalho
+  - label: Fale comigo
+    href: https://api.whatsapp.com/send/?phone=5584992017997&text&type=phone_number&app_absent=0

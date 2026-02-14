@@ -1,0 +1,94 @@
+---
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  backgroundImage: string;
+  primaryButtonText?: string;
+  primaryButtonHref?: string;
+  secondaryButtonText?: string;
+  secondaryButtonHref?: string;
+}
+
+const {
+  title,
+  subtitle,
+  backgroundImage,
+  primaryButtonText = 'Meu trabalho',
+  primaryButtonHref = '/meu-trabalho',
+  secondaryButtonText = 'Contato',
+  secondaryButtonHref = '/contato',
+} = Astro.props;
+
+const videoExtensions = ['.mp4', '.webm', '.ogg', '.mov'];
+const isVideo = videoExtensions.some(ext => backgroundImage.toLowerCase().endsWith(ext));
+---
+
+<section
+  class="relative min-h-screen flex items-center justify-center overflow-hidden"
+  aria-label="Hero principal"
+>
+  <div class="absolute inset-0" aria-hidden="true">
+    {isVideo ? (
+      <video
+        class="absolute inset-0 w-full h-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster={backgroundImage.replace(/\.(mp4|webm|ogg|mov)$/i, '.jpg')}
+      >
+        <source src={backgroundImage} type={`video/${backgroundImage.split('.').pop()}`} />
+        <div
+          class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={`background-image: url('${backgroundImage.replace(/\.(mp4|webm|ogg|mov)$/i, '.jpg')}')`}
+        />
+      </video>
+    ) : (
+      <div
+        class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={`background-image: url('${backgroundImage}')`}
+      />
+    )}
+
+    <div class="absolute inset-0 bg-black/50"></div>
+  </div>
+
+  <Container class="relative z-10">
+    <div class="flex flex-col items-center justify-center text-center py-20 sm:py-24 md:py-32">
+
+      <h1
+        class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-normal text-white tracking-wider mb-4 sm:mb-6"
+        style="font-family: var(--typekit-font, inherit);"
+      >
+        {title}
+      </h1>
+
+      <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-white/90 font-light max-w-2xl mx-auto mb-8 sm:mb-10 md:mb-12 tracking-wide">
+        {subtitle}
+      </p>
+      <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+        <Button
+          href={primaryButtonHref}
+          variant="outline"
+          size="lg"
+          class="min-w-45 sm:min-w-50"
+        >
+          {primaryButtonText}
+        </Button>
+
+        <Button
+          href={secondaryButtonHref}
+          variant="outline"
+          size="lg"
+          class="min-w-45 sm:min-w-50"
+          target="_blank"
+        >
+          {secondaryButtonText}
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>

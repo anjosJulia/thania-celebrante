@@ -1,0 +1,11 @@
+whatsappUrl: "https://wa.me/5581999999999"
+socialLinks:
+  - name: Instagram
+    url: "https://instagram.com/"
+    icon: instagram
+  - name: Facebook
+    url: "https://facebook.com/"
+    icon: facebook
+  - name: TikTok
+    url: "https://tiktok.com/"
+    icon: tiktok

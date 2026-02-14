@@ -1,17 +1,30 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Hero from '../components/hero/Hero.astro';
+import { getEntry } from 'astro:content';
 
+const heroData = await getEntry('hero', 'hero');
+const settingsData = await getEntry('settings', 'settings');
+
+if (!heroData) {
+  throw new Error('Hero data not found in content collection');
+}
+
+const pageTitle = 'Thania Brito';
+const pageDescription = 'Celebrante de Casamentos em Fernando de Noronha. Cerimônias personalizadas e inesquecíveis em um dos destinos mais românticos do mundo.';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <Header slot="header" />
+
+  <Hero
+    title={heroData.data.title}
+    subtitle={heroData.data.subtitle}
+    backgroundImage={heroData.data.background}
+    primaryButtonText={heroData.data.actions[0]?.label}
+    primaryButtonHref={heroData.data.actions[0]?.href}
+    secondaryButtonText={heroData.data.actions[1]?.label}
+    secondaryButtonHref={settingsData?.data.whatsappUrl || heroData.data.actions[1]?.href}
+  />
+</BaseLayout>
